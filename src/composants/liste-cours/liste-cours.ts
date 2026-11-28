@@ -6,19 +6,19 @@ import { FormsModule } from '@angular/forms';
 import { FiltreCoursPipe } from '../../app/pipes/filtre-cours-pipe';
 import { TriCoursPipe } from '../../app/pipes/tri-cours-pipe';
 import { UpperCasePipe } from '@angular/common';
-export interface Cours {
-  titre: string;
-  categorie: string;
-  duree: string;
-  places: number;
-}
+import { Cours, COURS } from '../../app/donnees/cours';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   imports: [
+
     FormsModule,
     UpperCasePipe,
     FiltreCoursPipe,
-    TriCoursPipe
+    TriCoursPipe,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive
   ],
   selector: 'app-liste-cours',
   standalone: true,
@@ -26,47 +26,13 @@ export interface Cours {
   templateUrl: './liste-cours.html',
 })
 export class ListeCoursComponent {
-
-cours: Cours[] = [
-  {
-    titre: 'Angular avancé',
-    categorie: 'Front-end',
-    duree: '12h',
-    places: 8
-  },
-  {
-    titre: 'TypeScript pour développeurs',
-    categorie: 'Langage',
-    duree: '8h',
-    places: 15
-  },
-  {
-    titre: 'API REST avec Node.js',
-    categorie: 'Back-end',
-    duree: '16h',
-    places: 6
-  },
-  {
-    titre: 'Git et travail collaboratif',
-    categorie: 'Outils',
-    duree: '4h',
-    places: 20
-  }
-];
-
-@Output() coursSelectionne = new EventEmitter<Cours>();
-
-coursActif: Cours | null = null;
-
-selectionner(c: Cours) {
-
-  this.coursActif = c;
-
-  this.coursSelectionne.emit(c);
-
+coursActif: any;
+recherche: string | undefined;
+tri: "asc"|"desc"|undefined;
+selectionner(_t18: Cours) {
+throw new Error('Method not implemented.');
 }
+  cours: Cours[] = COURS;
 
-recherche = '';
- tri: 'asc' | 'desc' = 'asc';
  
 }

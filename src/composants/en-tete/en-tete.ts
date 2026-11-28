@@ -1,10 +1,16 @@
+
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-en-tete',
-  styleUrl: './en-tete.css',
+  standalone: true,
+  imports: [
+    RouterLink,
+    RouterLinkActive
+  ],
   templateUrl: './en-tete.html',
+  styleUrl: './en-tete.css'
 })
 export class EnTete {
 }

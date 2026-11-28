@@ -1,3 +1,17 @@
-<header> 
-  <h1>Catalogue de cours et inscriptions</h1> 
-</header> 
+
+<header>
+  <h1>Catalogue de cours</h1>
+
+  <nav>
+    <a routerLink="/cours"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Liste des cours
+    </a>
+
+    <a routerLink="/detail"
+       routerLinkActive="active">
+      Détail du cours
+    </a>
+  </nav>
+</header>

@@ -23,7 +23,7 @@
 <section class="liste-cours">
 
   @for (
-    c of cours | filtreCours:recherche | triCours:tri;
+    c of cours | filtreCours:(recherche ?? '') | triCours:(tri ?? 'asc');
     track c.titre
   ) {
 
@@ -41,24 +41,37 @@
     <span class="badge badge--frontend">
       {{ c.categorie | uppercase }}
     </span>
+    <a [routerLink]="['/cours', c.id]">
+  Voir le détail
+</a>
   }
+  
 
   @case ('Back-end') {
     <span class="badge badge--backend">
       {{ c.categorie | uppercase }}
     </span>
+    <a [routerLink]="['/cours', c.id]">
+  Voir le détail
+</a>
   }
 
   @case ('Langage') {
     <span class="badge badge--langage">
       {{ c.categorie | uppercase }}
     </span>
+    <a [routerLink]="['/cours', c.id]">
+  Voir le détail
+</a>
   }
 
   @default {
     <span class="badge badge--autre">
       {{ c.categorie | uppercase }}
     </span>
+    <a [routerLink]="['/cours', c.id]">
+  Voir le détail
+</a>
   }
 
 }
