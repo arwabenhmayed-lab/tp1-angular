@@ -1,22 +1,74 @@
+
+<h1>Catalogue des cours</h1>
+
+<!-- Recherche et tri -->
+<div class="controles">
+
+  <input
+    [(ngModel)]="recherche"
+    placeholder="Rechercher un cours..."
+  >
+
+  <select [(ngModel)]="tri">
+
+    <option value="asc">Titre A → Z</option>
+
+    <option value="desc">Titre Z → A</option>
+
+  </select>
+
+</div>
+
+<!-- Liste des cours -->
 <section class="liste-cours">
 
-  @for (c of cours; track c.titre) {
+  @for (
+    c of cours | filtreCours:recherche | triCours:tri;
+    track c.titre
+  ) {
 
     <article
       class="carte-cours"
-         [class.actif]="c === coursActif"
-         (click)="selectionner(c)"
+      [class.actif]="c === coursActif"
+      (click)="selectionner(c)"
     >
 
       <h2>{{ c.titre }}</h2>
 
-      <p>Catégorie : {{ c.categorie }}</p>
+      @switch (c.categorie) {
 
-      <p>Durée : {{ c.duree }}</p>
+  @case ('Front-end') {
+    <span class="badge badge--frontend">
+      {{ c.categorie | uppercase }}
+    </span>
+  }
 
-      <p>Places disponibles : {{ c.places }}</p>
+  @case ('Back-end') {
+    <span class="badge badge--backend">
+      {{ c.categorie | uppercase }}
+    </span>
+  }
 
+  @case ('Langage') {
+    <span class="badge badge--langage">
+      {{ c.categorie | uppercase }}
+    </span>
+  }
+
+  @default {
+    <span class="badge badge--autre">
+      {{ c.categorie | uppercase }}
+    </span>
+  }
+
+}
     </article>
+
+  } @empty {
+
+    <p class="liste-vide">
+      Aucun cours ne correspond à la recherche.
+    </p>
 
   }
 

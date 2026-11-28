@@ -1,3 +1,50 @@
+.controles {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.controles input,
+.controles select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge--frontend {
+  background: #e3e8ff;
+  color: #3045a0;
+}
+
+.badge--backend {
+  background: #dff5e7;
+  color: #176b38;
+}
+
+.badge--langage {
+  background: #fff0d9;
+  color: #995500;
+}
+
+.badge--autre {
+  background: #eeeeee;
+  color: #444;
+}
+
+.liste-vide {
+  color: #dd0031;
+  font-weight: bold;
+}
+
 .carte-cours.actif {
   border: 2px solid #dd0031;
   background-color: #fdecef;

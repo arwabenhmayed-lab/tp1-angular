@@ -1,5 +1,11 @@
-import { Component, Output, EventEmitter } from '@angular/core';
-
+import { Component,
+         EventEmitter,
+         Output 
+      } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { FiltreCoursPipe } from '../../app/pipes/filtre-cours-pipe';
+import { TriCoursPipe } from '../../app/pipes/tri-cours-pipe';
+import { UpperCasePipe } from '@angular/common';
 export interface Cours {
   titre: string;
   categorie: string;
@@ -8,7 +14,12 @@ export interface Cours {
 }
 
 @Component({
-  imports: [],
+  imports: [
+    FormsModule,
+    UpperCasePipe,
+    FiltreCoursPipe,
+    TriCoursPipe
+  ],
   selector: 'app-liste-cours',
   standalone: true,
   styleUrl: './liste-cours.css',
@@ -55,5 +66,7 @@ selectionner(c: Cours) {
 
 }
 
+recherche = '';
+ tri: 'asc' | 'desc' = 'asc';
+ 
 }
-
